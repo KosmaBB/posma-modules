@@ -1,0 +1,20 @@
+name: Index
+
+# Publishing a module release here rebuilds POSMA's signed index. That is done
+# by KosmaBB/Posma's release workflow, which holds the signing key; this only
+# starts it. POSMA_ACTIONS_TOKEN: a fine-grained token for KosmaBB/Posma with
+# Actions read and write, and nothing else.
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild the index in KosmaBB/Posma
+        env:
+          GH_TOKEN: ${{ secrets.POSMA_ACTIONS_TOKEN }}
+        run: gh workflow run release.yml --repo KosmaBB/Posma --ref master
